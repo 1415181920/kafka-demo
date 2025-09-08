@@ -1,0 +1,81 @@
+version: '3.8'
+
+networks:
+  kafka-net:
+    driver: bridge
+
+services:
+  kafka1:
+    build:
+      context: .
+      dockerfile: Dockerfile.centos7-aliyun
+    image: centos7-aliyun:latest
+    container_name: kafka1
+    hostname: kafka1
+    networks:
+      - kafka-net
+    ports:
+      - "9091:9092"   # Kafka Broker
+      - "2181:2181"   # ZooKeeper
+      - "2888:2888"   # ZooKeeper follower
+      - "3888:3888"   # ZooKeeper election
+    volumes:
+      - ./scripts:/opt/scripts:rw           # 安装脚本目录
+      - ./config:/opt/config:rw             # 配置文件目录
+      - ./packages:/opt/packages:ro         # 安装包目录（只读）
+      - ./data/kafka1:/opt/kafka/data:rw    # Kafka 数据目录
+      - ./logs/kafka1:/opt/kafka/logs:rw    # Kafka 日志目录
+      - ./data/zk1:/opt/zookeeper/data:rw   # ZooKeeper 数据目录
+      - ./logs/zk1:/opt/zookeeper/logs:rw   # ZooKeeper 日志目录
+    tty: true
+    stdin_open: true
+
+  kafka2:
+    build:
+      context: .
+      dockerfile: Dockerfile.centos7-aliyun
+    image: centos7-aliyun:latest
+    container_name: kafka2
+    hostname: kafka2
+    networks:
+      - kafka-net
+    ports:
+      - "9092:9092"
+      - "2182:2181"
+      - "2889:2888"
+      - "3889:3888"
+    volumes:
+      - ./scripts:/opt/scripts:rw           # 安装脚本目录
+      - ./config:/opt/config:rw             # 配置文件目录
+      - ./packages:/opt/packages:ro         # 安装包目录（只读）
+      - ./data/kafka2:/opt/kafka/data:rw    # Kafka 数据目录
+      - ./logs/kafka2:/opt/kafka/logs:rw    # Kafka 日志目录
+      - ./data/zk2:/opt/zookeeper/data:rw   # ZooKeeper 数据目录
+      - ./logs/zk2:/opt/zookeeper/logs:rw   # ZooKeeper 日志目录
+    tty: true
+    stdin_open: true
+
+  kafka3:
+    build:
+      context: .
+      dockerfile: Dockerfile.centos7-aliyun
+    image: centos7-aliyun:latest
+    container_name: kafka3
+    hostname: kafka3
+    networks:
+      - kafka-net
+    ports:
+      - "9093:9092"
+      - "2183:2181"
+      - "2890:2888"
+      - "3890:3888"
+    volumes:
+      - ./scripts:/opt/scripts:rw           # 安装脚本目录
+      - ./config:/opt/config:rw             # 配置文件目录
+      - ./packages:/opt/packages:ro         # 安装包目录（只读）
+      - ./data/kafka3:/opt/kafka/data:rw    # Kafka 数据目录
+      - ./logs/kafka3:/opt/kafka/logs:rw    # Kafka 日志目录
+      - ./data/zk3:/opt/zookeeper/data:rw   # ZooKeeper 数据目录
+      - ./logs/zk3:/opt/zookeeper/logs:rw   # ZooKeeper 日志目录
+    tty: true
+    stdin_open: true
